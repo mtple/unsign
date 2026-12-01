@@ -1,0 +1,5 @@
+node_modules/
+artifacts/
+dist/
+web/app.js
+.env*

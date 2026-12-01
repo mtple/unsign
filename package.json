@@ -1,0 +1,30 @@
+{
+  "name": "unsign",
+  "version": "1.0.0",
+  "description": "Onchain undo for social contracts an app made you sign",
+  "scripts": {
+    "compile": "node scripts/compile.mjs",
+    "build": "node scripts/compile.mjs && esbuild web/src/app.js --bundle --format=iife --minify --outfile=web/app.js",
+    "site": "npm run build && node scripts/site.mjs",
+    "test": "node --test test/*.test.mjs",
+    "test:browser": "npm run build && node test/e2e.mjs && node test/miniapp.mjs",
+    "test:fork": "node test/live-fork.mjs",
+    "dev": "npm run build && node scripts/dev.mjs",
+    "deploy": "node scripts/deploy.mjs"
+  },
+  "license": "Apache-2.0",
+  "devDependencies": {
+    "@farcaster/miniapp-host": "^0.4.0",
+    "@foundry-rs/anvil": "^1.7.1",
+    "@openzeppelin/contracts": "^5.6.1",
+    "esbuild": "^0.28.2",
+    "react": "^19.3.1",
+    "solc": "^0.8.28",
+    "viem": "^2.58.8"
+  },
+  "type": "module",
+  "private": true,
+  "dependencies": {
+    "@farcaster/miniapp-sdk": "^0.4.0"
+  }
+}

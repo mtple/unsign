@@ -1,0 +1,11 @@
+{
+  "siteUrl": "",
+  "name": "Undo",
+  "subtitle": "Signed under protest",
+  "description": "Sign an onchain undo for the social contract an app made you sign. Same wallet, same chain, same public record.",
+  "buttonTitle": "Sign the undo",
+  "primaryCategory": "social",
+  "tags": ["undo", "protest", "onchain"],
+  "backgroundColor": "#111111",
+  "accountAssociation": { "header": "", "payload": "", "signature": "" }
+}

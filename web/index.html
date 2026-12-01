@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Undo — signed under protest</title>
+<meta name="description" content="Sign an onchain undo for the social contract an app made you sign.">
+<link rel="icon" href="icon.png">
+<!--MINIAPP_EMBED-->
+<style>
+  :root {
+    --bg: #fbfaf7; --fg: #16150f; --muted: #6b675c; --line: #dedbd0; --card: #fff;
+    --accent: #b3261e; --ok: #1d6b3a; --mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg: #11110f; --fg: #f1efe8; --muted: #a09c8f; --line: #33312b; --card: #1a1a17; --accent: #ff8a80; --ok: #7fd49b; }
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--fg); font: 16px/1.55 system-ui, sans-serif; }
+  main { max-width: 680px; margin: 0 auto; padding: 40px 16px 80px; }
+  h1 { font: 700 44px/1 var(--mono); letter-spacing: -1px; margin: 0 0 8px; }
+  h2 { font-size: 18px; margin: 0 0 12px; }
+  p { margin: 0 0 12px; }
+  .lede { color: var(--muted); margin-bottom: 28px; }
+  section { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 20px; margin-bottom: 16px; }
+  blockquote { margin: 0 0 16px; padding: 12px 16px; border-left: 3px solid var(--accent); font-style: italic; }
+  label { display: block; font-size: 13px; color: var(--muted); margin: 12px 0 4px; }
+  select, input, textarea { width: 100%; padding: 10px; font: inherit; color: inherit; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; }
+  textarea { font: 12px/1.4 var(--mono); min-height: 96px; }
+  button { font: inherit; font-weight: 600; padding: 10px 16px; border-radius: 8px; border: 1px solid var(--fg); background: var(--fg); color: var(--bg); cursor: pointer; margin: 12px 8px 0 0; }
+  button.secondary { background: transparent; color: var(--fg); }
+  button:disabled { opacity: .4; cursor: not-allowed; }
+  .status { font-size: 14px; margin-top: 12px; overflow-wrap: anywhere; }
+  .status.ok { color: var(--ok); } .status.err { color: var(--accent); }
+  .mono { font-family: var(--mono); font-size: 13px; overflow-wrap: anywhere; }
+  .muted { color: var(--muted); font-size: 14px; }
+  ul.results { list-style: none; padding: 0; margin: 12px 0 0; }
+  ul.results li { padding: 10px 0; border-top: 1px solid var(--line); }
+  .badge { font: 600 12px var(--mono); padding: 2px 8px; border-radius: 99px; border: 1px solid currentColor; margin-left: 6px; }
+  .badge.yes { color: var(--ok); } .badge.no { color: var(--muted); }
+  .banner { border-color: var(--accent); color: var(--accent); }
+  body.miniapp main { padding-top: 20px; }
+  body.miniapp h1 { font-size: 34px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>UNDO</h1>
+  <p class="lede">You had to sign a social contract to keep using the app. Sign this too: same wallet, same chain, same public record.</p>
+
+  <section id="setup" class="banner" hidden></section>
+
+  <section>
+    <h2>What you are signing</h2>
+    <blockquote id="statement"></blockquote>
+    <p class="muted">An Undo is a public statement, not a switch. The app will still see that you accepted its contract and can still enforce its rules against you. What changes is the record: your dissent sits onchain next to your acceptance, proven by the same wallet that accepted.</p>
+  </section>
+
+  <section>
+    <h2>1. Sign an undo</h2>
+    <label for="contract">Social contract</label>
+    <select id="contract"></select>
+    <div class="mono muted" id="contractId"></div>
+    <label for="myFid" id="myFidLabel">Your ID</label>
+    <input id="myFid" inputmode="numeric" placeholder="e.g. 3">
+
+    <div><button id="connect">Connect wallet</button></div>
+    <div class="status" id="account"></div>
+
+    <div>
+      <button id="undoDirect" disabled>Undo onchain now</button>
+      <button id="signOnly" class="secondary" disabled>Sign only (no gas)</button>
+    </div>
+    <p class="muted" style="margin-top:12px">“Sign only” gives you a signed undo that anyone can put onchain for you.</p>
+    <div class="status" id="signStatus"></div>
+    <textarea id="signed" readonly hidden></textarea>
+  </section>
+
+  <section>
+    <h2>2. Put someone’s signed undo onchain</h2>
+    <p class="muted">Paste a signed undo. You pay the gas; the undo and its NFT belong to the signer.</p>
+    <textarea id="relayInput" placeholder='{"accessNft":"0x…","tokenId":"…","deadline":"…","signature":"0x…"}'></textarea>
+    <button id="relay">Submit</button>
+    <div class="status" id="relayStatus"></div>
+  </section>
+
+  <section>
+    <h2>3. Check an account</h2>
+    <label for="fid">ID (for Farcaster, the fid)</label>
+    <input id="fid" inputmode="numeric" placeholder="e.g. 3">
+    <button id="check">Check</button>
+    <div class="status" id="checkStatus"></div>
+    <ul class="results" id="results"></ul>
+  </section>
+</main>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
