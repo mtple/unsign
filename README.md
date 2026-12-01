@@ -17,7 +17,7 @@ the chain on 1 Dec 2026):
 | Deployed | 14 Oct 2026 | 6 Nov 2026, opened to users 28 Nov |
 | Upgradeable | no | yes (proxy) |
 | Signed message | `OptIn(fid, to, deadline, generation, agreement)` | `Mint(fid, seriesId, contentHash, to, deadline, generation)` |
-| Terms named by | IPFS id | hash of the text; it has changed since launch |
+| Terms named by | IPFS id | hash of three short strings, one of which is a hash of the terms; it has changed since launch |
 
 Both work the same way, and the Undo mirrors it:
 
@@ -114,7 +114,11 @@ normal browser it falls back to whatever wallet the browser has.
   stand-in client that speaks the same protocol. The client's operator also
   decides which mini apps it shows.
 - **VOTE2 is upgradeable**, so its operator can change how it behaves.
-- **The terms texts have not been read**, only their ids.
+- **An Undo is not the legal opt-out.** The Terms of Use have their own
+  thirty-day arbitration opt-out by email. See [docs/TERMS.md](docs/TERMS.md)
+  for what the two contracts say.
+- **The first contract's original October text was not read**; its IPFS file
+  sat behind a browser check.
 - **Not audited.**
 
 ## License
